@@ -1,0 +1,29 @@
+# dev / test
+node_modules
+dist
+coverage
+test
+.git
+.github
+.vscode
+.idea
+
+# seed / migration scripts (not used at runtime)
+src/database/seed/
+
+# docs
+README.md
+API.md
+NETWORK_ACCESS.md
+
+# env
+.env
+.env.local
+.env.*.local
+
+# scripts/deploy helpers we don't ship — keep build-serverless.js
+scripts/deploy-vercel.ps1
+
+# We DO need to keep api/handler.js (built by vercel-build) — explicit allow
+!api/handler.js
+!scripts/build-serverless.js

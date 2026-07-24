@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "npm run vercel-build",
+  "framework": null,
+  "functions": {
+    "api/handler.js": {
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  },
+  "routes": [
+    { "src": "/api/v1/(.*)", "dest": "/api/handler.js" },
+    { "src": "/api/v1", "dest": "/api/handler.js" },
+    { "src": "/docs(.*)", "dest": "/api/handler.js" },
+    { "src": "/docs", "dest": "/api/handler.js" },
+    { "src": "/(.*)", "dest": "/api/handler.js" }
+  ],
+  "rewrites": [
+    { "source": "/api/v1/(.*)", "destination": "/api/handler" },
+    { "source": "/api/v1", "destination": "/api/handler" },
+    { "source": "/docs", "destination": "/api/handler" },
+    { "source": "/docs/(.*)", "destination": "/api/handler" }
+  ]
+}
